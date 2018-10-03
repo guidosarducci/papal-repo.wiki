@@ -1,4 +1,4 @@
-# Smart Queue Management (SQM) - Minimizing Bufferbloat #
+# Smart Queue Management (SQM) - Minimizing Bufferbloat
 
 OpenWrt/LEDE has pre-built packages for controlling Bufferbloat - the undesirable latency that arises when the router buffers too much data.  
 
@@ -8,13 +8,13 @@ The "luci-app-sqm" package of OpenWrt/LEDE solves the problem of Bufferbloat. In
 
 **TL;DR** Install LEDE 17.01 or newer, and follow the video at: https://www.youtube.com/watch?v=FvYhifdQ92Q
 
-## Preparation: Measure Your Current Speed and Latency ##
+## Preparation: Measure Your Current Speed and Latency
 
 Before you can optimize your network, you need to know its current state. Run a speed test to find your down/upload link speeds. 
 1. When your network is relatively quiet, use DSLReports Speedtest at: http://www.dslreports.com/speedtest You will need this information below. (See [recommended settings](https://forum.openwrt.org/t/sqm-qos-recommended-settings-for-the-dslreports-speedtest-bufferbloat-testing/2803) for how to get the most out of the dslreports speedtest)
 2. This is probably a good time to [Back up your Configuration](https://openwrt.org/docs/guide-user/troubleshooting/backingup). (Optional, but always a good idea.)
  
-## Installing the SQM Bufferbloat Packages ##
+## Installing the SQM Bufferbloat Packages
 
 Install the _luci-app-sqm_ package. Watch the [Youtube Video](https://youtu.be/FvYhifdQ92Q) that shows these steps:
 1. Uninstall _qos-scripts_ and _luci-app-qos_ if they are installed. To do this, choose **System -> Software**, then scroll down the list in the Installed Packages tab. Click **Remove** if either of these scripts is installed.
@@ -25,9 +25,9 @@ Install the _luci-app-sqm_ package. Watch the [Youtube Video](https://youtu.be/F
     * Click Start to start the SQM process
     * Click Enable to start the SQM process when the route reboots
 
-## Configuring the SQM Bufferbloat Packages ##
+## Configuring the SQM Bufferbloat Packages
 
-The default values described below work quite well for most situations. You may be able to improve performance by experimenting with settings, see [## A Little More SQM Tuning ##] below.
+The default values described below work quite well for most situations. You may be able to improve performance by experimenting with settings, see [A Little More SQM Tuning](#a-little-more-sqm-tuning) below.
 
 To configure SQM, choose **Network -> SQM QoS** to see the Smart Queue Management (SQM) GUI.
 
@@ -49,7 +49,7 @@ To configure SQM, choose **Network -> SQM QoS** to see the Smart Queue Managemen
 Measure your latency again with the speed test. You should notice that the measured ping times should only be slightly larger during the downloads and uploads. Try using VoIP, Skype, Facetime, gaming, DNS, and general web browsing. They should be much more pleasant, even if someone's uploading or downloading a lot of data. 
 
 You've reduced your connection's bufferbloat! 
-## A Little More SQM Tuning ##
+## A Little More SQM Tuning
 
 The steps above will control latency well without additional effort. The 80-95% figures mentioned above are good first-cut estimates, but you can often gain more speed while still controlling latency by making a couple experiments to adjust the settings.
 
